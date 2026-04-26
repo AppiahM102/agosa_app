@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASHANTI GOLD BIBIANI LIMITED OLD STUDENTS' ASSOCIATION (AGOSA) — Membership Registration Form</title>
+  <style>
+    :root {
+      --teal-950: #0B4D4D;
+      --teal-900: #0D6B6B;
+      --teal-700: #128080;
+      --teal-100: #E6F2F2;
+      --gold-500: #C9A04D;
+      --gold-300: #e5cf95;
+      --white: #ffffff;
+      --slate-900: #1d2733;
+      --slate-700: #445466;
+      --slate-500: #6b7a8c;
+      --slate-200: #d9e0e8;
+      --slate-100: #f5f7fa;
+      --success-bg: #e8f7ef;
+      --success-text: #14532d;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --error-border: #fca5a5;
+      --shadow: 0 18px 48px rgba(11, 77, 77, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-stack: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-stack);
+      color: var(--slate-900);
+      background:
+        radial-gradient(circle at top left, rgba(229, 207, 149, 0.28), transparent 32%),
+        linear-gradient(180deg, #f8fafc 0%, #edf3f9 42%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+
+    .page-shell { padding: 32px 16px 56px; }
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(11, 77, 77, 0.98), rgba(13, 107, 107, 0.96));
+      color: var(--white);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 207, 149, 0.38), rgba(229, 207, 149, 0));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold-300);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero h1 { margin: 18px 0 10px; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; }
+    .hero p { margin: 0; max-width: 720px; color: rgba(255, 255, 255, 0.86); font-size: 1rem; line-height: 1.6; }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-brand { flex-shrink: 0; }
+    .hero-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.25);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      background: var(--white);
+    }
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .hero-logo { width: 100px; height: 100px; }
+    }
+
+    .privacy-banner {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(229, 207, 149, 0.35);
+      color: #fdf8eb;
+      line-height: 1.5;
+    }
+
+    .card {
+      margin-top: 24px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    form { padding: 28px; }
+
+    .section {
+      padding: 24px;
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+    }
+    .section + .section { margin-top: 20px; }
+
+    .section-header { margin-bottom: 18px; }
+    .section-kicker {
+      color: var(--gold-500);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .section h2 { margin: 8px 0 6px; color: var(--teal-950); font-size: 1.35rem; }
+    .section p { margin: 0; color: var(--slate-700); line-height: 1.55; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .field, .field-full {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field-full { grid-column: 1 / -1; }
+
+    label, .legend {
+      font-weight: 600;
+      color: var(--slate-900);
+      font-size: 0.96rem;
+    }
+    .required { color: #af2e2e; }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      font: inherit;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 4px rgba(42, 79, 122, 0.14);
+    }
+    input.error, textarea.error, select.error {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .hint { color: var(--slate-500); font-size: 0.86rem; line-height: 1.45; }
+    .error-msg {
+      color: var(--error-text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    .choice-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .choice-card {
+      flex: 1 1 140px;
+      min-width: 120px;
+      position: relative;
+    }
+    .choice-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .choice-card span {
+      display: block;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-900);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 100%;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .choice-card input:checked + span {
+      border-color: var(--gold-500);
+      background: linear-gradient(180deg, rgba(229, 207, 149, 0.28), rgba(255, 255, 255, 0.98));
+      box-shadow: inset 0 0 0 1px rgba(200, 162, 74, 0.15);
+      color: var(--teal-950);
+    }
+    .choice-card input:focus + span {
+      box-shadow: 0 0 0 3px rgba(42, 79, 122, 0.14);
+    }
+
+    .conditional {
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+    }
+    .hidden { display: none; }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--teal-950);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
+    }
+    .social-links a:hover { background: var(--teal-700); }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+    .submit-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-500), #ddbc6c);
+      color: var(--teal-950);
+      font: inherit;
+      font-weight: 700;
+      padding: 15px 26px;
+      cursor: pointer;
+      box-shadow: 0 12px 22px rgba(200, 162, 74, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 16px 24px rgba(200, 162, 74, 0.34); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .thank-you {
+      padding: 40px 28px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+    .thank-you-box {
+      max-width: 620px;
+      margin: 0 auto;
+      border-radius: 24px;
+      padding: 32px 24px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid rgba(20, 83, 45, 0.12);
+    }
+    .thank-you h2 { margin: 0 0 10px; color: var(--teal-950); font-size: 1.9rem; }
+    .thank-you p { margin: 0; line-height: 1.65; }
+
+    .caveat-box {
+      background: var(--teal-100);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--teal-700);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      color: var(--teal-950);
+      line-height: 1.6;
+    }
+
+    .thank-you-social {
+      max-width: 620px;
+      margin: 24px auto 0;
+      border-radius: 24px;
+      padding: 28px 24px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      text-align: center;
+    }
+    .thank-you-social h3 {
+      margin: 0 0 8px;
+      color: var(--teal-950);
+      font-size: 1.25rem;
+    }
+    .thank-you-social p {
+      margin: 0 0 16px;
+      color: var(--slate-700);
+      line-height: 1.55;
+    }
+    .thank-you-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 3px solid var(--gold-500);
+      background: var(--white);
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: transparent; }
+    input, select, textarea { font-size: 16px; } /* Prevents iOS auto-zoom on focus */
+    .choice-card span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .page-shell { padding: 18px 12px 32px; }
+      .hero, form { padding: 22px; }
+      .section { padding: 20px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .actions { justify-content: stretch; }
+      .submit-btn { width: 100%; padding: 16px; }
+      .choice-card { flex: 1 1 100px; min-width: 100px; }
+      .choice-card span { padding: 12px 14px; font-size: 0.92rem; }
+      .hero h1 { font-size: clamp(1.3rem, 5.5vw, 1.8rem); }
+      .hero-logo { width: 90px; height: 90px; }
+      .thank-you-box { padding: 24px 18px; }
+      .thank-you-social { padding: 22px 18px; }
+    }
+    @media (max-width: 380px) {
+      .hero-inner { gap: 14px; }
+      .hero-logo { width: 72px; height: 72px; border-width: 3px; }
+      .hero h1 { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="AGOSA Logo" class="hero-logo">
+          </div>
+          <div class="hero-content">
+            <div class="eyebrow">AGOSA Membership Registration</div>
+            <h1>ASHANTI GOLD BIBIANI LIMITED OLD STUDENTS' ASSOCIATION (AGOSA)<br>Membership Registration Form</h1>
+            <p>
+              Complete this form to register as a member of AGOSA and help us maintain accurate
+              AGBL admission register records for official alumni association use.
+            </p>
+            <div class="privacy-banner">
+              <strong>Privacy Notice:</strong> The AGOSA database is for official use only. No third party
+              will have access to the information you provide.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <form id="agosaForm" novalidate>
+          <!-- Section 1 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 1</div>
+              <h2>Academic &amp; AGBL Records</h2>
+              <p>Provide your historical school record details to help AGOSA maintain a complete alumni register.</p>
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="firstName">First name <span class="required">*</span></label>
+                <input id="firstName" name="first_name" type="text" required>
+                <span class="error-msg" id="err-first_name"></span>
+              </div>
+              <div class="field">
+                <label for="lastName">Last name <span class="required">*</span></label>
+                <input id="lastName" name="last_name" type="text" required>
+                <span class="error-msg" id="err-last_name"></span>
+              </div>
+              <div class="field">
+                <label for="dob">Date of birth <span class="required">*</span></label>
+                <input id="dob" name="date_of_birth" type="date" required>
+                <span class="error-msg" id="err-date_of_birth"></span>
+              </div>
+              <div class="field">
+                <label for="yearEnrolled">Year enrolled into AGBL <span class="required">*</span></label>
+                <input id="yearEnrolled" name="year_enrolled" type="number" min="1900" max="2100" required>
+                <span class="error-msg" id="err-year_enrolled"></span>
+              </div>
+
+              <fieldset class="field-full">
+                <legend class="legend">Academic status at AGBL <span class="required">*</span></legend>
+                <div class="choice-row">
+                  <label class="choice-card">
+                    <input type="radio" name="academic_status" value="completed" required>
+                    <span>Completed</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="academic_status" value="left_before_completion">
+                    <span>Left before completion</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-academic_status"></span>
+              </fieldset>
+
+              <div id="completedFields" class="conditional hidden field-full">
+                <div class="grid">
+                  <div class="field">
+                    <label for="yearCompleted">Year of completion <span class="required">*</span></label>
+                    <input id="yearCompleted" name="year_completed" type="number" min="1900" max="2100">
+                    <span class="error-msg" id="err-year_completed"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="dropoutFields" class="conditional hidden field-full">
+                <div class="grid">
+                  <div class="field">
+                    <label for="yearLeft">Year left school <span class="required">*</span></label>
+                    <input id="yearLeft" name="year_left_school" type="number" min="1900" max="2100">
+                    <span class="error-msg" id="err-year_left_school"></span>
+                  </div>
+                  <div class="field">
+                    <label for="leaveReason">Reason for leaving</label>
+                    <input id="leaveReason" name="reason_for_leaving" type="text">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-full">
+                <label for="guardianName">Guardian / Parent full name <span class="required">*</span></label>
+                <input id="guardianName" name="guardian_name" type="text" required>
+                <span class="error-msg" id="err-guardian_name"></span>
+              </div>
+              <div class="field-full">
+                <label for="schoolAddress">Residential address while studying at AGBL <span class="required">*</span></label>
+                <textarea id="schoolAddress" name="school_address" required></textarea>
+                <span class="error-msg" id="err-school_address"></span>
+              </div>
+            </div>
+          </div>
+          <!-- Section 2 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 2</div>
+              <h2>Contact Information</h2>
+              <p>Share your current contact details so AGOSA can keep you informed and connected.</p>
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="email">Email address <span class="required">*</span></label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                <div class="hint">Must include @ and a valid domain.</div>
+                <span class="error-msg" id="err-email"></span>
+              </div>
+              <div class="field">
+                <label for="primaryPhone">Primary phone number <span class="required">*</span></label>
+                <input id="primaryPhone" name="primary_phone" type="tel" required>
+                <span class="error-msg" id="err-primary_phone"></span>
+              </div>
+              <div class="field">
+                <label for="whatsapp">WhatsApp number <span class="required">*</span></label>
+                <input id="whatsapp" name="whatsapp_number" type="tel" required>
+                <span class="error-msg" id="err-whatsapp_number"></span>
+              </div>
+              <div class="field">
+                <label for="country">Country of residence <span class="required">*</span></label>
+                <input id="country" name="country" type="text" required>
+                <span class="error-msg" id="err-country"></span>
+              </div>
+              <div class="field-full">
+                <label for="currentAddress">Current residential address <span class="required">*</span></label>
+                <textarea id="currentAddress" name="current_address" required></textarea>
+                <span class="error-msg" id="err-current_address"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 3</div>
+              <h2>Professional Identity</h2>
+              <p>Tell us about your current professional status.</p>
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="title">Title / Honorific</label>
+                <select id="title" name="title">
+                  <option value="">Select title</option>
+                  <option value="Mr">Mr</option>
+                  <option value="Mrs">Mrs</option>
+                  <option value="Ms">Ms</option>
+                  <option value="Dr">Dr</option>
+                  <option value="Prof">Prof</option>
+                  <option value="Eng">Eng</option>
+                  <option value="Rev">Rev</option>
+                  <option value="Hon">Hon</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <fieldset class="field-full">
+                <legend class="legend">Current status <span class="required">*</span></legend>
+                <div class="choice-row">
+                  <label class="choice-card">
+                    <input type="radio" name="current_status" value="employed" required>
+                    <span>Employed</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="current_status" value="self_employed">
+                    <span>Self-employed</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="current_status" value="student">
+                    <span>Student</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="current_status" value="unemployed">
+                    <span>Unemployed</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="current_status" value="retired">
+                    <span>Retired</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="current_status" value="other">
+                    <span>Other</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-current_status"></span>
+              </fieldset>
+
+              <div id="employedFields" class="conditional hidden field-full">
+                <div class="grid">
+                  <div class="field">
+                    <label for="profession">Profession / Job title <span class="required">*</span></label>
+                    <input id="profession" name="profession" type="text">
+                    <span class="error-msg" id="err-profession"></span>
+                  </div>
+                  <div class="field">
+                    <label for="positionDesignation">Position / Designation</label>
+                    <input id="positionDesignation" name="position_designation" type="text">
+                  </div>
+                  <div class="field-full">
+                    <label for="employer">Employer / Organization</label>
+                    <input id="employer" name="employer" type="text">
+                  </div>
+                </div>
+              </div>
+
+              <div id="selfEmployedFields" class="conditional hidden field-full">
+                <div class="grid">
+                  <div class="field">
+                    <label for="trade">Trade / Profession <span class="required">*</span></label>
+                    <input id="trade" name="trade" type="text">
+                    <span class="error-msg" id="err-trade"></span>
+                  </div>
+                  <div class="field">
+                    <label for="businessActivity">Business activity</label>
+                    <input id="businessActivity" name="business_activity" type="text">
+                  </div>
+                  <div class="field-full">
+                    <label for="businessName">Business name</label>
+                    <input id="businessName" name="business_name" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 4</div>
+              <h2>Skills &amp; Contribution</h2>
+              <p>Let us know how you can support the association.</p>
+            </div>
+            <div class="grid">
+              <fieldset class="field-full">
+                <legend class="legend">Can AGOSA leverage your skills or expertise? <span class="required">*</span></legend>
+                <div class="choice-row">
+                  <label class="choice-card">
+                    <input type="radio" name="skills_available" value="yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="skills_available" value="no">
+                    <span>No</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-skills_available"></span>
+              </fieldset>
+
+              <div id="skillsNoWrap" class="field-full hidden">
+                <label for="skillsNoReason">If No, reason (optional)</label>
+                <textarea id="skillsNoReason" name="skills_no_reason"></textarea>
+              </div>
+
+              <div class="field-full">
+                <label for="skillsContributions">Skills or contributions you can offer (optional)</label>
+                <textarea id="skillsContributions" name="skills_contributions" placeholder="e.g. Legal advice, Event planning, Fundraising, Teaching..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 5</div>
+              <h2>Membership Contribution &amp; Payment</h2>
+              <p>Tell us about your willingness to support AGOSA financially.</p>
+            </div>
+            <div class="grid">
+              <fieldset class="field-full">
+                <legend class="legend">Are you willing to contribute financially to AGOSA? <span class="required">*</span></legend>
+                <div class="choice-row">
+                  <label class="choice-card">
+                    <input type="radio" name="financial_contribution" value="yes" required>
+                    <span>Yes</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="financial_contribution" value="no">
+                    <span>No</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="financial_contribution" value="maybe">
+                    <span>Maybe</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-financial_contribution"></span>
+              </fieldset>
+
+              <div id="yesContributionFields" class="conditional hidden field-full">
+                <div class="grid">
+                  <div class="field">
+                    <label for="contributionFrequency">Preferred payment frequency <span class="required">*</span></label>
+                    <select id="contributionFrequency" name="contribution_frequency">
+                      <option value="">Select frequency</option>
+                      <option value="monthly">Monthly</option>
+                      <option value="quarterly">Quarterly</option>
+                      <option value="annually">Annually</option>
+                      <option value="occasional">Occasional / As needed</option>
+                    </select>
+                    <span class="error-msg" id="err-contribution_frequency"></span>
+                  </div>
+                  <div class="field">
+                    <label for="contributionAmount">Preferred contribution amount</label>
+                    <input id="contributionAmount" name="contribution_amount" type="text" placeholder="e.g. 10 EUR, 50 GHS, 100 GHS">
+                    <div class="hint">Free input. Enter amount and currency.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="noContributionWrap" class="field-full hidden">
+                <label for="contributionNoReason">Reason (optional)</label>
+                <textarea id="contributionNoReason" name="contribution_no_reason"></textarea>
+              </div>
+
+              <div id="maybeContributionWrap" class="field-full hidden">
+                <label for="maybeInfluence">What would influence your decision? (optional)</label>
+                <textarea id="maybeInfluence" name="maybe_influence"></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- Section 6 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 6</div>
+              <h2>Suggestions</h2>
+              <p>We welcome your ideas on how to improve AGOSA.</p>
+            </div>
+            <div class="grid">
+              <div class="field-full">
+                <label for="suggestions">Suggestions to help build AGOSA (optional)</label>
+                <textarea id="suggestions" name="suggestions"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 7 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-kicker">Section 7</div>
+              <h2>Consent &amp; Data Usage Notice</h2>
+            </div>
+            <div class="grid">
+              <div class="field-full">
+                <div class="caveat-box">
+                  <strong>Important Notice:</strong><br>
+                  This database is being created to support the official AGOSA alumni records and assist the school in building a complete historical and academic alumni database. The school currently does not have complete records, and this system is intended to help improve that situation.
+                </div>
+              </div>
+
+              <fieldset class="field-full">
+                <legend class="legend">Do you agree to the storage and use of your personal and academic data for official AGOSA and school records purposes? <span class="required">*</span></legend>
+                <div class="choice-row">
+                  <label class="choice-card">
+                    <input type="radio" name="consent_given" value="yes" required>
+                    <span>Yes, I agree</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="consent_given" value="no">
+                    <span>No, I do not agree</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-consent_given"></span>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="submit-btn" id="submitBtn">Register as AGOSA Member</button>
+          </div>
+        </form>
+
+        <div id="thankYouMessage" class="thank-you hidden">
+          <div class="thank-you-box">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="AGOSA Logo" class="thank-you-logo">
+            <h2>Thank you for registering</h2>
+            <p>
+              Your AGOSA membership form has been submitted successfully.
+              The information you provided helps strengthen the alumni network and preserve AGBL records.
+            </p>
+          </div>
+          <div class="thank-you-social">
+            <h3>Stay Connected</h3>
+            <p>Follow AGOSA on social media to stay updated with the latest news and events.</p>
+            <div class="social-links">
+              <a href="https://www.tiktok.com/@agosa_official.ag?_r=1&amp;_t=ZS-94uRNoVt4aH" target="_blank" rel="noopener noreferrer">Follow us on TikTok ↗</a>
+              <a href="https://www.facebook.com/share/1UB8uYkn2G/" target="_blank" rel="noopener noreferrer">Follow us on Facebook ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('agosaForm');
+    const thankYouMessage = document.getElementById('thankYouMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Containers
+    const completedFields = document.getElementById('completedFields');
+    const dropoutFields = document.getElementById('dropoutFields');
+    const employedFields = document.getElementById('employedFields');
+    const selfEmployedFields = document.getElementById('selfEmployedFields');
+    const skillsNoWrap = document.getElementById('skillsNoWrap');
+    const yesContributionFields = document.getElementById('yesContributionFields');
+    const noContributionWrap = document.getElementById('noContributionWrap');
+    const maybeContributionWrap = document.getElementById('maybeContributionWrap');
+
+    function toggleRequired(container, isRequired) {
+      container.querySelectorAll('input, select, textarea').forEach((field) => {
+        if (isRequired) {
+          field.setAttribute('required', 'required');
+        } else {
+          field.removeAttribute('required');
+          if (field.tagName === 'SELECT') {
+            field.value = '';
+          } else if (field.type === 'radio' || field.type === 'checkbox') {
+            field.checked = false;
+          } else {
+            field.value = '';
+          }
+        }
+      });
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.error-msg').forEach(el => {
+        el.textContent = '';
+        el.classList.remove('visible');
+      });
+      document.querySelectorAll('input, textarea, select').forEach(el => el.classList.remove('error'));
+    }
+
+    function showErrors(errors) {
+      for (const [key, msg] of Object.entries(errors)) {
+        const errEl = document.getElementById('err-' + key);
+        const inputEl = document.querySelector(`[name="${key}"]`);
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.add('visible');
+        }
+        if (inputEl) inputEl.classList.add('error');
+      }
+    }
+
+    function updateAcademicStatus() {
+      const selected = document.querySelector('input[name="academic_status"]:checked')?.value;
+      const isCompleted = selected === 'completed';
+      const isDropout = selected === 'left_before_completion';
+
+      completedFields.classList.toggle('hidden', !isCompleted);
+      dropoutFields.classList.toggle('hidden', !isDropout);
+
+      toggleRequired(completedFields, isCompleted);
+      toggleRequired(dropoutFields, isDropout);
+    }
+
+    function updateWorkStatus() {
+      const selected = document.querySelector('input[name="current_status"]:checked')?.value;
+      const isEmployed = selected === 'employed';
+      const isSelfEmployed = selected === 'self_employed';
+
+      employedFields.classList.toggle('hidden', !isEmployed);
+      selfEmployedFields.classList.toggle('hidden', !isSelfEmployed);
+
+      toggleRequired(employedFields, isEmployed);
+      toggleRequired(selfEmployedFields, isSelfEmployed);
+    }
+
+    function updateSkills() {
+      const selected = document.querySelector('input[name="skills_available"]:checked')?.value;
+      const showReason = selected === 'no';
+      skillsNoWrap.classList.toggle('hidden', !showReason);
+      toggleRequired(skillsNoWrap, false);
+    }
+
+    function updateContribution() {
+      const selected = document.querySelector('input[name="financial_contribution"]:checked')?.value;
+      const isYes = selected === 'yes';
+      const isNo = selected === 'no';
+      const isMaybe = selected === 'maybe';
+
+      yesContributionFields.classList.toggle('hidden', !isYes);
+      noContributionWrap.classList.toggle('hidden', !isNo);
+      maybeContributionWrap.classList.toggle('hidden', !isMaybe);
+
+      toggleRequired(yesContributionFields, isYes);
+      toggleRequired(noContributionWrap, false);
+      toggleRequired(maybeContributionWrap, false);
+    }
+
+    document.querySelectorAll('input[name="academic_status"]').forEach((input) => input.addEventListener('change', updateAcademicStatus));
+    document.querySelectorAll('input[name="current_status"]').forEach((input) => input.addEventListener('change', updateWorkStatus));
+    document.querySelectorAll('input[name="skills_available"]').forEach((input) => input.addEventListener('change', updateSkills));
+    document.querySelectorAll('input[name="financial_contribution"]').forEach((input) => input.addEventListener('change', updateContribution));
+
+    // Initialize
+    updateAcademicStatus();
+    updateWorkStatus();
+    updateSkills();
+    updateContribution();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((value, key) => {
+        if (payload[key] !== undefined) {
+          if (!Array.isArray(payload[key])) {
+            payload[key] = [payload[key]];
+          }
+          payload[key].push(value);
+        } else {
+          payload[key] = value;
+        }
+      });
+
+      try {
+        const response = await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          form.classList.add('hidden');
+          thankYouMessage.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          showErrors(result.errors || {});
+          if (result.errors && result.errors.general) {
+            alert(result.errors.general);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } catch (err) {
+        alert('Network error. Please check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register as AGOSA Member';
+      }
+    });
+  </script>
+</body>
+</html>
